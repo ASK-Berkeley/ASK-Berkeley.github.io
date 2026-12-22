@@ -292,6 +292,7 @@
   // ------------------------------------------------------------ link buttons (placeholders)
   (function links() {
     ['paper', 'code', 'weights'].forEach(k => $('#lnk-' + k).addEventListener('click', e => { if (e.currentTarget.getAttribute('href') === '#') e.preventDefault(); }));   // placeholder links do nothing until a real URL is set
+    $('#lnk-weights').addEventListener('click', e => { e.currentTarget.classList.toggle('show'); });   // tap shows the 'ready in early January' note (touch has no hover)
     $$('a.plink').forEach(a => a.addEventListener('click', e => { if (a.getAttribute('href') === '#') e.preventDefault(); }));   // in-text paper link: set its href when the paper is up
     const BIB = () => $('#bib-text').textContent;
     const b = $('#lnk-cite');
