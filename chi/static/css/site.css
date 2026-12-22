@@ -30,6 +30,7 @@ body { font-family: 'Noto Sans', sans-serif; color: var(--ink); font-size: var(-
 .hero-chi { padding: 3.2rem 1.5rem 1.2rem; text-align: center; }
 .hero-chi h1 { font-size: 4.2rem; line-height: 1; margin-bottom: .2rem; font-weight: 700; }
 .hero-chi h1 .chi { color: var(--chi); font-family: 'Castoro', Georgia, 'Times New Roman', serif; font-style: italic; }
+.hero-chi .ptitle { font-family: 'Google Sans', 'Noto Sans', sans-serif; font-size: 1.7rem; font-weight: 600; line-height: 1.25; color: var(--ink); max-width: 820px; margin: .3rem auto .9rem; }
 .hero-chi .tag { font-size: var(--fs-b); color: var(--ink2); margin-bottom: .6rem; }
 .hero-chi .affil { color: var(--ink2); font-size: var(--fs-b); }
 .lede { max-width: 1000px; margin: 1.4rem auto 0; text-align: justify; font-size: var(--fs-b); line-height: 1.6; }
