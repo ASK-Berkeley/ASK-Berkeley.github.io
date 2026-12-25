@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Checkpoints, resume, EMA, and export &#8212; χ₀</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans:400,600,700|Castoro" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=075eb9b0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'mcore/checkpoints';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://ask-berkeley.github.io/chi/docs/mcore/checkpoints.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Training routes under Megatron" href="routes.html" />
+    <link rel="prev" title="Configuration" href="config.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">χ₀</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ASK-Berkeley/chi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://arxiv.org/abs/2612.35451" title="Paper" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-file-lines fa-lg" aria-hidden="true"></i><span class="visually-hidden">Paper</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://ask-berkeley.github.io/chi" title="Project page" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-house fa-lg" aria-hidden="true"></i><span class="visually-hidden">Project page</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ASK-Berkeley/chi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://arxiv.org/abs/2612.35451" title="Paper" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-file-lines fa-lg" aria-hidden="true"></i><span class="visually-hidden">Paper</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://ask-berkeley.github.io/chi" title="Project page" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-house fa-lg" aria-hidden="true"></i><span class="visually-hidden">Project page</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><nav class="chi-nav" aria-label="Documentation">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../get-started/index.html">Get started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/install.html">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/quickstart.html">Quick start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/models-presets.html">Models and presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/precision.html">Precision classes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../simulations/index.html">Simulations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/single-points.html">Single points and batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/relaxation.html">Relaxation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/md.html">Molecular dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/molecules.html">Molecules and periodic structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/multi-gpu.html">Multi-GPU domain decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/errors.html">Inference errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples.html">Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../training/index.html">Training</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../training/data.html">Site paths and data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/pretraining.html">Pre-training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/gradient.html">Gradient fine-tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/distillation.html">Distillation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/on-policy-distillation.html">Specialize a student to your system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/lora.html">LoRA fine-tuning of a released model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/lora-r2scan.html">r2SCAN LoRA fine-tune</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/full-finetune.html">Full fine-tuning of a released model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/new-theory.html">Adding a new level of theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/export-finetune.html">Exporting a fine-tune</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/resume.html">Resuming a training run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/model-routes.html">Model routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/logging.html">Logging</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">Megatron-Core trainer</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="install.html">Install</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="config.html">Configuration</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Checkpoints, resume, EMA, and export</a></li>
+<li class="toctree-l3"><a class="reference internal" href="routes.html">Training routes under Megatron</a></li>
+<li class="toctree-l3"><a class="reference internal" href="vs_toolkit.html">Megatron-Core vs. toolkit trainer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../checkpoints.html">Checkpoints and export</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../configuration/files.html">Config files and the command line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../configuration/run-to-model.html">How a run config becomes a model config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../configuration/refusals.html">Validation and refusals</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../data/index.html">Data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../data/format.html">Dataset format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/configs.html">Data configs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/mixture.html">Mixture weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/sampler.html">Sampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/packing.html">Packing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/keys.html">Data keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/errors.html">Data errors</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../repository-layout.html">Repository layout</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation and license</a></li>
+</ul>
+
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../training/index.html" class="nav-link">Training</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Megatron-Core trainer</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Checkpoints, resume, EMA, and export</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="checkpoints-resume-ema-and-export">
+<h1>Checkpoints, resume, EMA, and export<a class="headerlink" href="#checkpoints-resume-ema-and-export" title="Link to this heading">#</a></h1>
+<p>Megatron-Core saves distributed training state in <code class="docutils literal notranslate"><span class="pre">torch_dist</span></code> format alongside a rank-0 EMA sidecar (<code class="docutils literal notranslate"><span class="pre">src/chi/trainers/mcore/training_features.py</span></code>). Use <code class="docutils literal notranslate"><span class="pre">scripts/export_mcore_checkpoint.py</span></code> to export an inference <code class="docutils literal notranslate"><span class="pre">.safetensors</span></code> file.</p>
+<section id="save-directory-layout">
+<h2>Save directory layout<a class="headerlink" href="#save-directory-layout" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;save&gt;</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">&lt;run_output_dir&gt;/checkpoints</span></code> (<code class="docutils literal notranslate"><span class="pre">training.checkpoint.save:</span> <span class="pre">false</span></code> disables saving):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Path</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">iter_XXXXXXX/</span></code></p></td>
+<td><p>Megatron <code class="docutils literal notranslate"><span class="pre">torch_dist</span></code> shards (model, distributed optimizer, scheduler, args)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">latest_checkpointed_iteration.txt</span></code></p></td>
+<td><p>Latest completed step marker</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ema/iter_XXXXXXX/rank_00000.pt</span></code></p></td>
+<td><p>Atomic fp32 EMA shadow written by rank 0 (identical across DP ranks)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">native_iter_XXXXXXX.safetensors</span></code></p></td>
+<td><p>Default output path of <code class="docutils literal notranslate"><span class="pre">scripts/export_mcore_checkpoint.py</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">training.checkpoint.keep_last_n</span></code> (and <code class="docutils literal notranslate"><span class="pre">keep_every_n_iters</span></code>) prune older <code class="docutils literal notranslate"><span class="pre">iter_*</span></code> directories after each save while preserving <code class="docutils literal notranslate"><span class="pre">latest_checkpointed_iteration.txt</span></code> and <code class="docutils literal notranslate"><span class="pre">ema/</span></code>.</p>
+</section>
+<section id="resume">
+<h2>Resume<a class="headerlink" href="#resume" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>torchrun<span class="w"> </span>--standalone<span class="w"> </span>--nproc-per-node<span class="o">=</span><span class="m">8</span><span class="w"> </span>-m<span class="w"> </span>chi.trainers.mcore.pretrain<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-c<span class="w"> </span>configs/chi/commonchem.yaml<span class="w"> </span><span class="nv">cluster</span><span class="o">=</span>&lt;name&gt;<span class="w"> </span>training.checkpoint.load<span class="o">=</span>&lt;save<span class="w"> </span>dir&gt;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Model weights, optimizer shards, scheduler, and step counter restore from <code class="docutils literal notranslate"><span class="pre">iter_XXXXXXX/</span></code>, and EMA loads from <code class="docutils literal notranslate"><span class="pre">ema/iter_XXXXXXX/rank_00000.pt</span></code> (if the EMA sidecar is missing or mismatched, EMA reinitializes from current model parameters with a warning).</p></li>
+<li><p>The training stream advances by <code class="docutils literal notranslate"><span class="pre">consumed_train_samples</span> <span class="pre">//</span> <span class="pre">micro_batch_size</span></code> global batches (<code class="docutils literal notranslate"><span class="pre">resolve_epoch_offset</span></code>), plus any <code class="docutils literal notranslate"><span class="pre">data.loader.resume_skip_batches</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">training.hooks.resume.override_opt_param_scheduler=true</span></code> rebuilds the LR scheduler from the current config.</p></li>
+<li><p>If both <code class="docutils literal notranslate"><span class="pre">training.checkpoint.load</span></code> and <code class="docutils literal notranslate"><span class="pre">training.hooks.init_from_checkpoint</span></code> are set, <code class="docutils literal notranslate"><span class="pre">load</span></code> wins and <code class="docutils literal notranslate"><span class="pre">init_from_checkpoint</span></code> is ignored.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">training.hooks.envelope_init.from</span></code> runs only at step 0 unless <code class="docutils literal notranslate"><span class="pre">force_on_resume=true</span></code>.</p></li>
+</ul>
+</section>
+<section id="ema-settings">
+<h2>EMA settings<a class="headerlink" href="#ema-settings" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">training.hooks.ema.enabled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code> (<code class="docutils literal notranslate"><span class="pre">true</span></code> in <code class="docutils literal notranslate"><span class="pre">commonchem.yaml</span></code>)</p></td>
+<td><p>Maintain an fp32 EMA of trainable parameters (updated from all-gathered parameters on non-skipped steps)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">training.hooks.ema.decay</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
+<td><p>Required when <code class="docutils literal notranslate"><span class="pre">enabled=true</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">training.hooks.ema.disable_eval</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Evaluate raw training weights during validation instead of EMA weights</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="exporting-to-safetensors">
+<h2>Exporting to <code class="docutils literal notranslate"><span class="pre">.safetensors</span></code><a class="headerlink" href="#exporting-to-safetensors" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>torchrun<span class="w"> </span>--standalone<span class="w"> </span>--nproc-per-node<span class="o">=</span><span class="m">1</span><span class="w"> </span>scripts/export_mcore_checkpoint.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--ckpt<span class="w"> </span>&lt;run<span class="w"> </span>checkpoint<span class="w"> </span>dir&gt;<span class="w"> </span>--config<span class="w"> </span>configs/chi/commonchem.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="o">[</span>--iteration<span class="w"> </span>N<span class="o">]</span><span class="w"> </span><span class="o">[</span>--out<span class="w"> </span>model.safetensors<span class="o">]</span><span class="w"> </span><span class="o">[</span>--override<span class="w"> </span><span class="nv">KEY</span><span class="o">=</span>VALUE<span class="w"> </span>...<span class="o">]</span><span class="w"> </span><span class="o">[</span>--raw<span class="w"> </span><span class="p">|</span><span class="w"> </span>--ema-only<span class="o">]</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Flag</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--ckpt</span></code>, <code class="docutils literal notranslate"><span class="pre">--config</span></code></p></td>
+<td><p>required</p></td>
+<td><p>Checkpoint root directory and the run’s Hydra root YAML</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--iteration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">latest_checkpointed_iteration.txt</span></code></p></td>
+<td><p>Step number to export</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--out</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;ckpt&gt;/native_iter_XXXXXXX.safetensors</span></code></p></td>
+<td><p>Output <code class="docutils literal notranslate"><span class="pre">.safetensors</span></code> file (also writes <code class="docutils literal notranslate"><span class="pre">distill_proj.safetensors</span></code> beside it for distilled students)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--override</span> <span class="pre">KEY=VALUE</span></code></p></td>
+<td><p>none</p></td>
+<td><p>Repeatable Hydra overrides matching model architecture changes in the run</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--raw</span></code></p></td>
+<td><p>off</p></td>
+<td><p>Export raw <code class="docutils literal notranslate"><span class="pre">torch_dist</span></code> training weights without EMA overlay</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--ema-only</span></code></p></td>
+<td><p>off</p></td>
+<td><p>Build from EMA sidecar tensors without loading <code class="docutils literal notranslate"><span class="pre">torch_dist</span></code> shards (mutually exclusive with <code class="docutils literal notranslate"><span class="pre">--raw</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">write_native</span></code> (<code class="docutils literal notranslate"><span class="pre">src/chi/export/checkpoint.py</span></code>) reloads the written <code class="docutils literal notranslate"><span class="pre">.safetensors</span></code> file and verifies bitwise tensor equality.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="config.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Configuration</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="routes.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Training routes under Megatron</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#save-directory-layout">Save directory layout</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resume">Resume</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ema-settings">EMA settings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exporting-to-safetensors">Exporting to <code class="docutils literal notranslate"><span class="pre">.safetensors</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, χ₀ authors.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

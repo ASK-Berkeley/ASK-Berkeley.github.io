@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Model routes &#8212; χ₀</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans:400,600,700|Castoro" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=075eb9b0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'training/model-routes';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://ask-berkeley.github.io/chi/docs/training/model-routes.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Logging" href="logging.html" />
+    <link rel="prev" title="Resuming a training run" href="resume.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">χ₀</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ASK-Berkeley/chi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://arxiv.org/abs/2612.35451" title="Paper" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-file-lines fa-lg" aria-hidden="true"></i><span class="visually-hidden">Paper</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://ask-berkeley.github.io/chi" title="Project page" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-house fa-lg" aria-hidden="true"></i><span class="visually-hidden">Project page</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ASK-Berkeley/chi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://arxiv.org/abs/2612.35451" title="Paper" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-file-lines fa-lg" aria-hidden="true"></i><span class="visually-hidden">Paper</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://ask-berkeley.github.io/chi" title="Project page" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-house fa-lg" aria-hidden="true"></i><span class="visually-hidden">Project page</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><nav class="chi-nav" aria-label="Documentation">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../get-started/index.html">Get started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/install.html">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/quickstart.html">Quick start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/models-presets.html">Models and presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/precision.html">Precision classes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../simulations/index.html">Simulations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/single-points.html">Single points and batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/relaxation.html">Relaxation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/md.html">Molecular dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/molecules.html">Molecules and periodic structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/multi-gpu.html">Multi-GPU domain decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/errors.html">Inference errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples.html">Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Training</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="data.html">Site paths and data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pretraining.html">Pre-training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gradient.html">Gradient fine-tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distillation.html">Distillation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="on-policy-distillation.html">Specialize a student to your system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lora.html">LoRA fine-tuning of a released model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lora-r2scan.html">r2SCAN LoRA fine-tune</a></li>
+<li class="toctree-l2"><a class="reference internal" href="full-finetune.html">Full fine-tuning of a released model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="new-theory.html">Adding a new level of theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="export-finetune.html">Exporting a fine-tune</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resume.html">Resuming a training run</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Model routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mcore/index.html">Megatron-Core trainer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/install.html">Install</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/launch.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/config.html">Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/checkpoints.html">Checkpoints, resume, EMA, and export</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/routes.html">Training routes under Megatron</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/vs_toolkit.html">Megatron-Core vs. toolkit trainer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../checkpoints.html">Checkpoints and export</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../configuration/files.html">Config files and the command line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../configuration/run-to-model.html">How a run config becomes a model config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../configuration/refusals.html">Validation and refusals</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../data/index.html">Data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../data/format.html">Dataset format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/configs.html">Data configs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/mixture.html">Mixture weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/sampler.html">Sampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/packing.html">Packing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/keys.html">Data keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/errors.html">Data errors</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../repository-layout.html">Repository layout</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation and license</a></li>
+</ul>
+
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Training</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Model routes</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="model-routes">
+<h1>Model routes<a class="headerlink" href="#model-routes" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">model.routes</span></code> (<code class="docutils literal notranslate"><span class="pre">resolve_routes</span></code> in <code class="docutils literal notranslate"><span class="pre">src/chi/config/runconfig.py</span></code>, instantiated by <code class="docutils literal notranslate"><span class="pre">training_routes</span></code> in <code class="docutils literal notranslate"><span class="pre">src/chi/trainers/toolkit/routes.py</span></code>) controls kernel selection, precision policy, <code class="docutils literal notranslate"><span class="pre">torch.compile</span></code>, and CUDA graphs during training. Inference and checkpoint export do not read <code class="docutils literal notranslate"><span class="pre">model.routes</span></code>.</p>
+<section id="backend-model-routes-backend">
+<span id="backend-modelroutesbackend"></span><h2>Backend (<code class="docutils literal notranslate"><span class="pre">model.routes.backend</span></code>)<a class="headerlink" href="#backend-model-routes-backend" title="Link to this heading">#</a></h2>
+<p>Most runs leave individual route keys unset (<code class="docutils literal notranslate"><span class="pre">null</span></code>) and select <code class="docutils literal notranslate"><span class="pre">model.routes.backend</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cute</span></code> (default): enables the CuTe kernels and stage-specific defaults below.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">torch</span></code>: disables all CuTe kernel routes and <code class="docutils literal notranslate"><span class="pre">torch.compile</span></code> / CUDA-graph routes (<code class="docutils literal notranslate"><span class="pre">bf16_backbone</span></code> stays enabled). Gradient heads on CUDA reject <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">torch</span></code> because the PyTorch reference materializes dense pair tensors per layer; on CPU, both backends run the PyTorch reference.</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>chi.trainers.toolkit.main<span class="w"> </span>-c<span class="w"> </span>configs/chi/commonchem.yaml<span class="w"> </span>model.routes.backend<span class="o">=</span>torch
+</pre></div>
+</div>
+<p>Both <code class="docutils literal notranslate"><span class="pre">chi.trainers.toolkit.main</span></code> and <code class="docutils literal notranslate"><span class="pre">chi.trainers.mcore.pretrain</span></code> log the resolved <code class="docutils literal notranslate"><span class="pre">model.routes</span></code> dictionary at startup.</p>
+</section>
+<section id="stage-defaults-under-backend-cute">
+<h2>Stage defaults under <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">cute</span></code><a class="headerlink" href="#stage-defaults-under-backend-cute" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Direct pre-training &amp; distillation</p></th>
+<th class="head"><p>Gradient fine-tuning &amp; distillation</p></th>
+<th class="head"><p>High-precision gradient fine-tuning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fused_list_attention</span></code>, <code class="docutils literal notranslate"><span class="pre">fused_image_lists</span></code>, <code class="docutils literal notranslate"><span class="pre">fused_head_gemm</span></code>, <code class="docutils literal notranslate"><span class="pre">double_backward</span></code>, <code class="docutils literal notranslate"><span class="pre">fused_swiglu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fused_norms</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fast_weight_gradient</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bf16_backbone</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compiled_force_vjp</span></code></p></td>
+<td><p>n/a</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">force_vjp_cuda_graph</span></code>, <code class="docutils literal notranslate"><span class="pre">direct_step_cuda_graph</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Automatic adjustments:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bf16_backbone</span></code> covers the list-gated layout only (it needs <code class="docutils literal notranslate"><span class="pre">model.head_cutoff_caps</span></code>); on another layout it defaults to <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">training.finetune.enabled:</span> <span class="pre">true</span></code> on gradient heads keeps <code class="docutils literal notranslate"><span class="pre">compiled_force_vjp:</span> <span class="pre">true</span></code> and defaults <code class="docutils literal notranslate"><span class="pre">force_vjp_cuda_graph</span></code> to <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">torch</span></code> sets all kernel routes to <code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">compiled_force_vjp</span></code>, <code class="docutils literal notranslate"><span class="pre">force_vjp_cuda_graph</span></code>, and <code class="docutils literal notranslate"><span class="pre">direct_step_cuda_graph</span></code> to <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></li>
+</ul>
+</section>
+<section id="per-route-overrides">
+<h2>Per-route overrides<a class="headerlink" href="#per-route-overrides" title="Link to this heading">#</a></h2>
+<p>Override individual routes on top of <code class="docutils literal notranslate"><span class="pre">backend</span></code> in YAML or on the command line (quote <code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code> in YAML so it is not parsed as boolean <code class="docutils literal notranslate"><span class="pre">false</span></code>; <code class="docutils literal notranslate"><span class="pre">null</span></code> inherits the backend default):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>chi.trainers.toolkit.main<span class="w"> </span>-c<span class="w"> </span>configs/chi/commonchem.yaml<span class="w"> </span>model.routes.fused_swiglu<span class="o">=</span>off
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Allowed values</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fused_list_attention</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">auto</span></code>, <code class="docutils literal notranslate"><span class="pre">kernel</span></code></p></td>
+<td><p>CuTe list-attention and layer-0 displacement-moment kernels (required on CUDA for gradient heads)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fused_image_lists</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">auto</span></code>, <code class="docutils literal notranslate"><span class="pre">kernel</span></code></p></td>
+<td><p>CuTe periodic neighbor-image list builder</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fused_head_gemm</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">auto</span></code>, <code class="docutils literal notranslate"><span class="pre">kernel</span></code></p></td>
+<td><p>CuTe stacked output-head GEMM</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">double_backward</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">auto</span></code>, <code class="docutils literal notranslate"><span class="pre">kernel</span></code>, <code class="docutils literal notranslate"><span class="pre">reference</span></code></p></td>
+<td><p>Gradient heads only: list-attention and displacement-moment double backward (<code class="docutils literal notranslate"><span class="pre">reference</span></code> forces PyTorch reference)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fused_norms</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">auto</span></code>, <code class="docutils literal notranslate"><span class="pre">kernel</span></code></p></td>
+<td><p>Fused RMSNorm kernels</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fused_swiglu</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">auto</span></code>, <code class="docutils literal notranslate"><span class="pre">kernel</span></code></p></td>
+<td><p>Fused MLP SwiGLU kernels</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fast_weight_gradient</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">auto</span></code>, <code class="docutils literal notranslate"><span class="pre">kernel</span></code></p></td>
+<td><p>High-precision class only: fast weight-gradient kernel for <code class="docutils literal notranslate"><span class="pre">bf16w</span></code> decoder linears</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bf16_backbone</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Selects <code class="docutils literal notranslate"><span class="pre">bf16-backbone-fp32-residual</span></code> (bf16 decoder projections/MLP with fp32 residual stream and fp32 master weights)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compiled_force_vjp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Gradient heads only: <code class="docutils literal notranslate"><span class="pre">torch.compile</span></code> (Inductor) on the force VJP</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">force_vjp_cuda_graph</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Gradient heads with <code class="docutils literal notranslate"><span class="pre">compiled_force_vjp=true</span></code>: CUDA-graphs the compiled head region</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">direct_step_cuda_graph</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Direct heads on CUDA: compiles and CUDA-graphs the full training step</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">auto</span></code> uses the CuTe kernel when supported and logs fallbacks; <code class="docutils literal notranslate"><span class="pre">kernel</span></code> raises immediately if the kernel cannot serve the configuration. There is no separate <code class="docutils literal notranslate"><span class="pre">torch.compile</span></code> toggle: setting <code class="docutils literal notranslate"><span class="pre">direct_step_cuda_graph=false</span></code> (direct heads) or <code class="docutils literal notranslate"><span class="pre">compiled_force_vjp=false</span></code> (gradient heads) runs eagerly.</p>
+<p>Megatron-Core (<code class="docutils literal notranslate"><span class="pre">src/chi/trainers/mcore/model.py</span></code>) honors the same routes except <code class="docutils literal notranslate"><span class="pre">force_vjp_cuda_graph</span></code> and <code class="docutils literal notranslate"><span class="pre">direct_step_cuda_graph</span></code>, which are omitted and logged at startup (<a class="reference internal" href="../mcore/routes.html"><span class="std std-doc">Training routes under Megatron</span></a>).</p>
+</section>
+<section id="common-refusals">
+<h2>Common refusals<a class="headerlink" href="#common-refusals" title="Link to this heading">#</a></h2>
+<p>Unknown keys or invalid enum/boolean values under <code class="docutils literal notranslate"><span class="pre">model.routes</span></code> raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> listing the allowed set. Other startup checks:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Error</p></th>
+<th class="head"><p>Cause and fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model.routes.&lt;key&gt;:</span> <span class="pre">&lt;mode&gt;</span> <span class="pre">runs</span> <span class="pre">a</span> <span class="pre">CuTe</span> <span class="pre">kernel,</span> <span class="pre">and</span> <span class="pre">model.routes.backend</span> <span class="pre">is</span> <span class="pre">torch</span></code></p></td>
+<td><p>Kernel route set to <code class="docutils literal notranslate"><span class="pre">auto</span></code> or <code class="docutils literal notranslate"><span class="pre">kernel</span></code> alongside <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">torch</span></code>; switch to <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">cute</span></code> or drop the override</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gradient-force</span> <span class="pre">heads</span> <span class="pre">train</span> <span class="pre">on</span> <span class="pre">CUDA</span> <span class="pre">only</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">list-attention</span> <span class="pre">kernels</span></code></p></td>
+<td><p>Gradient heads on CUDA with <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">torch</span></code> or <code class="docutils literal notranslate"><span class="pre">fused_list_attention:</span> <span class="pre">&quot;off&quot;</span></code>; use <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">cute</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model.routes.bf16_backbone:</span> <span class="pre">true</span> <span class="pre">needs</span> <span class="pre">the</span> <span class="pre">fused</span> <span class="pre">list</span> <span class="pre">attention</span> <span class="pre">layout</span></code></p></td>
+<td><p>Explicit <code class="docutils literal notranslate"><span class="pre">bf16_backbone:</span> <span class="pre">true</span></code> on a model outside the list-gated layout (for example without <code class="docutils literal notranslate"><span class="pre">head_cutoff_caps</span></code>); set <code class="docutils literal notranslate"><span class="pre">false</span></code> or <code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model.routes.bf16_backbone</span> <span class="pre">is</span> <span class="pre">the</span> <span class="pre">default</span> <span class="pre">precision</span> <span class="pre">class's</span> <span class="pre">route</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bf16_backbone:</span> <span class="pre">true</span></code> combined with <code class="docutils literal notranslate"><span class="pre">model.linear_gemm_impl:</span> <span class="pre">bf16w</span></code>; set <code class="docutils literal notranslate"><span class="pre">false</span></code> or <code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">training.finetune</span> <span class="pre">with</span> <span class="pre">the</span> <span class="pre">CUDA-graphed</span> <span class="pre">force</span> <span class="pre">vjp</span> <span class="pre">...</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">supported</span></code></p></td>
+<td><p>Explicit <code class="docutils literal notranslate"><span class="pre">force_vjp_cuda_graph:</span> <span class="pre">true</span></code> under <code class="docutils literal notranslate"><span class="pre">training.finetune</span></code>; set <code class="docutils literal notranslate"><span class="pre">false</span></code> or <code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">training.precision.policy=bf16-backbone-fp32-residual</span> <span class="pre">is</span> <span class="pre">replaced</span> <span class="pre">by</span> <span class="pre">model.routes.bf16_backbone:</span> <span class="pre">true</span></code></p></td>
+<td><p>Enable <code class="docutils literal notranslate"><span class="pre">model.routes.bf16_backbone:</span> <span class="pre">true</span></code> instead of setting the policy string directly</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">...</span> <span class="pre">(mode='kernel')</span> <span class="pre">...</span></code> / <code class="docutils literal notranslate"><span class="pre">...Refused</span></code></p></td>
+<td><p>Route forced to <code class="docutils literal notranslate"><span class="pre">kernel</span></code> on an unsupported shape or GPU; switch to <code class="docutils literal notranslate"><span class="pre">auto</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="resume.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Resuming a training run</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="logging.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Logging</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#backend-model-routes-backend">Backend (<code class="docutils literal notranslate"><span class="pre">model.routes.backend</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stage-defaults-under-backend-cute">Stage defaults under <code class="docutils literal notranslate"><span class="pre">backend:</span> <span class="pre">cute</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#per-route-overrides">Per-route overrides</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-refusals">Common refusals</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, χ₀ authors.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

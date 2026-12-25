@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Distillation &#8212; χ₀</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans:400,600,700|Castoro" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=075eb9b0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'training/distillation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://ask-berkeley.github.io/chi/docs/training/distillation.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Specialize a student to your system" href="on-policy-distillation.html" />
+    <link rel="prev" title="Gradient fine-tuning" href="gradient.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">χ₀</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ASK-Berkeley/chi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://arxiv.org/abs/2612.35451" title="Paper" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-file-lines fa-lg" aria-hidden="true"></i><span class="visually-hidden">Paper</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://ask-berkeley.github.io/chi" title="Project page" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-house fa-lg" aria-hidden="true"></i><span class="visually-hidden">Project page</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ASK-Berkeley/chi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://arxiv.org/abs/2612.35451" title="Paper" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-file-lines fa-lg" aria-hidden="true"></i><span class="visually-hidden">Paper</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://ask-berkeley.github.io/chi" title="Project page" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-house fa-lg" aria-hidden="true"></i><span class="visually-hidden">Project page</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><nav class="chi-nav" aria-label="Documentation">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../get-started/index.html">Get started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/install.html">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/quickstart.html">Quick start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/models-presets.html">Models and presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/precision.html">Precision classes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../simulations/index.html">Simulations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/single-points.html">Single points and batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/relaxation.html">Relaxation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/md.html">Molecular dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/molecules.html">Molecules and periodic structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/multi-gpu.html">Multi-GPU domain decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/errors.html">Inference errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples.html">Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Training</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="data.html">Site paths and data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pretraining.html">Pre-training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gradient.html">Gradient fine-tuning</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Distillation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="on-policy-distillation.html">Specialize a student to your system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lora.html">LoRA fine-tuning of a released model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lora-r2scan.html">r2SCAN LoRA fine-tune</a></li>
+<li class="toctree-l2"><a class="reference internal" href="full-finetune.html">Full fine-tuning of a released model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="new-theory.html">Adding a new level of theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="export-finetune.html">Exporting a fine-tune</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resume.html">Resuming a training run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-routes.html">Model routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mcore/index.html">Megatron-Core trainer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/install.html">Install</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/launch.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/config.html">Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/checkpoints.html">Checkpoints, resume, EMA, and export</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/routes.html">Training routes under Megatron</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/vs_toolkit.html">Megatron-Core vs. toolkit trainer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../checkpoints.html">Checkpoints and export</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../configuration/files.html">Config files and the command line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../configuration/run-to-model.html">How a run config becomes a model config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../configuration/refusals.html">Validation and refusals</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../data/index.html">Data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../data/format.html">Dataset format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/configs.html">Data configs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/mixture.html">Mixture weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/sampler.html">Sampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/packing.html">Packing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/keys.html">Data keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/errors.html">Data errors</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../repository-layout.html">Repository layout</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation and license</a></li>
+</ul>
+
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Training</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Distillation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="distillation">
+<h1>Distillation<a class="headerlink" href="#distillation" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">src/chi/distill/</span></code> trains one or more smaller student networks against hidden states from a frozen teacher (<code class="docutils literal notranslate"><span class="pre">commonchem_distill_*.yaml</span></code>), optionally followed by gradient distillation.</p>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>A native <code class="docutils literal notranslate"><span class="pre">.safetensors</span></code> teacher checkpoint (<code class="docutils literal notranslate"><span class="pre">training.hooks.distill.teacher_path</span></code>) covering every student dataset directly or via <code class="docutils literal notranslate"><span class="pre">training.hooks.distill.teacher_dataset_map</span></code>. Direct distillation roots pair with a direct-head teacher, and <code class="docutils literal notranslate"><span class="pre">*_grad</span></code> roots pair with a conservative teacher (extra teacher datasets are ignored; missing student datasets fail at startup).</p></li>
+<li><p>Site paths configured (<a class="reference internal" href="data.html"><span class="std std-doc">Site paths and data</span></a>).</p></li>
+<li><p>Multi-student runs on the toolkit trainer use <code class="docutils literal notranslate"><span class="pre">training.toolkit.sharding:</span> <span class="pre">ddp</span></code> (the base and the multi-student roots set it); the single-student <code class="docutils literal notranslate"><span class="pre">commonchem_distill_large.yaml</span></code> sets <code class="docutils literal notranslate"><span class="pre">zero1</span></code>.</p></li>
+</ul>
+</section>
+<section id="roots">
+<h2>Roots<a class="headerlink" href="#roots" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Root (<code class="docutils literal notranslate"><span class="pre">configs/chi/</span></code>)</p></th>
+<th class="head"><p>Students</p></th>
+<th class="head"><p>Heads</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">commonchem_distill_base.yaml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">small</span></code>, <code class="docutils literal notranslate"><span class="pre">mid</span></code>, <code class="docutils literal notranslate"><span class="pre">large</span></code></p></td>
+<td><p>direct</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">commonchem_distill_small_mid.yaml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">small</span></code>, <code class="docutils literal notranslate"><span class="pre">mid</span></code></p></td>
+<td><p>direct</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">commonchem_distill_large.yaml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">large</span></code></p></td>
+<td><p>direct</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">commonchem_distill_small_mid_grad.yaml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">small</span></code>, <code class="docutils literal notranslate"><span class="pre">mid</span></code></p></td>
+<td><p>conservative (gradient)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">commonchem_distill_large_grad.yaml</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">large</span></code></p></td>
+<td><p>conservative (gradient)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="commands">
+<h2>Commands<a class="headerlink" href="#commands" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Direct distillation:</strong></p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Multi-student (small + mid, or base with all 3)</span>
+torchrun<span class="w"> </span>--standalone<span class="w"> </span>--nproc-per-node<span class="o">=</span><span class="m">8</span><span class="w"> </span>-m<span class="w"> </span>chi.trainers.toolkit.main<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-c<span class="w"> </span>configs/chi/commonchem_distill_small_mid.yaml<span class="w"> </span><span class="nv">cluster</span><span class="o">=</span>&lt;name&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>training.hooks.distill.teacher_path<span class="o">=</span>teacher_direct.safetensors
+
+<span class="c1"># Single student (large)</span>
+torchrun<span class="w"> </span>--standalone<span class="w"> </span>--nproc-per-node<span class="o">=</span><span class="m">8</span><span class="w"> </span>-m<span class="w"> </span>chi.trainers.toolkit.main<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-c<span class="w"> </span>configs/chi/commonchem_distill_large.yaml<span class="w"> </span><span class="nv">cluster</span><span class="o">=</span>&lt;name&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>training.hooks.distill.teacher_path<span class="o">=</span>teacher_direct.safetensors
+</pre></div>
+</div>
+<p>Under Megatron-Core the same roots run with <code class="docutils literal notranslate"><span class="pre">chi.trainers.mcore.pretrain</span></code> (needs the <code class="docutils literal notranslate"><span class="pre">mcore</span></code> extra; the distill roots set <code class="docutils literal notranslate"><span class="pre">cuda_graphs.impl:</span> <span class="pre">none</span></code>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>torchrun<span class="w"> </span>--standalone<span class="w"> </span>--nproc-per-node<span class="o">=</span><span class="m">8</span><span class="w"> </span>-m<span class="w"> </span>chi.trainers.mcore.pretrain<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-c<span class="w"> </span>configs/chi/commonchem_distill_small_mid.yaml<span class="w"> </span><span class="nv">cluster</span><span class="o">=</span>&lt;name&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>training.hooks.distill.teacher_path<span class="o">=</span>teacher_direct.safetensors
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p><strong>Export the direct students and convert them to gradient heads:</strong></p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Single student writes a file; multi-student writes &lt;direct&gt;/&lt;student&gt;/{model,distill_proj}.safetensors + students.json</span>
+python<span class="w"> </span>scripts/export_checkpoint.py<span class="w"> </span>--ckpt<span class="w"> </span>&lt;direct<span class="w"> </span>distillation<span class="w"> </span>run&gt;<span class="w"> </span>--out<span class="w"> </span>&lt;direct&gt;<span class="w"> </span>--verify
+
+<span class="c1"># Convert direct students to gradient twins (also accepts --ckpt &lt;direct distillation run&gt; or small=&lt;file&gt; mid=&lt;file&gt; large=&lt;file&gt;)</span>
+<span class="c1"># --from needs a directory holding students.json (multi-student run); for a single-student file use:</span>
+<span class="c1">#   python scripts/distill_direct_to_gradient.py --out &lt;gradient&gt; large=&lt;direct&gt; --verify</span>
+python<span class="w"> </span>scripts/distill_direct_to_gradient.py<span class="w"> </span>--from<span class="w"> </span>&lt;direct&gt;<span class="w"> </span>--out<span class="w"> </span>&lt;gradient&gt;<span class="w"> </span>--verify
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p><strong>Gradient distillation:</strong></p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Multi-student: point init_from_checkpoint at the &lt;gradient&gt; directory containing students.json</span>
+torchrun<span class="w"> </span>--standalone<span class="w"> </span>--nproc-per-node<span class="o">=</span><span class="m">8</span><span class="w"> </span>-m<span class="w"> </span>chi.trainers.toolkit.main<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-c<span class="w"> </span>configs/chi/commonchem_distill_small_mid_grad.yaml<span class="w"> </span><span class="nv">cluster</span><span class="o">=</span>&lt;name&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>training.hooks.distill.teacher_path<span class="o">=</span>teacher_cons.safetensors<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>training.hooks.init_from_checkpoint<span class="o">=</span>&lt;gradient&gt;
+
+<span class="c1"># Single student: point init_from_checkpoint at the student's model.safetensors file</span>
+torchrun<span class="w"> </span>--standalone<span class="w"> </span>--nproc-per-node<span class="o">=</span><span class="m">8</span><span class="w"> </span>-m<span class="w"> </span>chi.trainers.toolkit.main<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-c<span class="w"> </span>configs/chi/commonchem_distill_large_grad.yaml<span class="w"> </span><span class="nv">cluster</span><span class="o">=</span>&lt;name&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>training.hooks.distill.teacher_path<span class="o">=</span>teacher_cons.safetensors<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>training.hooks.init_from_checkpoint<span class="o">=</span>&lt;gradient&gt;/large/model.safetensors
+</pre></div>
+</div>
+</section>
+<section id="key-settings-training-hooks-distill">
+<span id="key-settings-traininghooksdistill"></span><h2>Key settings (<code class="docutils literal notranslate"><span class="pre">training.hooks.distill</span></code>)<a class="headerlink" href="#key-settings-training-hooks-distill" title="Link to this heading">#</a></h2>
+<p>Read by both trainers (<code class="docutils literal notranslate"><span class="pre">src/chi/distill/</span></code>); unknown keys are rejected.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enabled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code> (<code class="docutils literal notranslate"><span class="pre">true</span></code> in distill roots)</p></td>
+<td><p>Enable online hidden-state distillation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">teacher_path</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
+<td><p>Native <code class="docutils literal notranslate"><span class="pre">.safetensors</span></code> teacher checkpoint (required when enabled)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">coef</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>Weight on the hidden-state matching loss (<code class="docutils literal notranslate"><span class="pre">&gt;</span> <span class="pre">0</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">loss</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mse</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mse</span></code>, <code class="docutils literal notranslate"><span class="pre">cosine</span></code>, <code class="docutils literal notranslate"><span class="pre">mse_cosine</span></code>, <code class="docutils literal notranslate"><span class="pre">mse_feat</span></code>, or <code class="docutils literal notranslate"><span class="pre">huber</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">proj</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">linear</span></code></p></td>
+<td><p>Student-to-teacher hidden projection (<code class="docutils literal notranslate"><span class="pre">linear</span></code>, <code class="docutils literal notranslate"><span class="pre">linear_bias</span></code>, or <code class="docutils literal notranslate"><span class="pre">mlp</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">teacher_dataset_map</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{}</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{student_dataset:</span> <span class="pre">teacher_dataset}</span></code> remap when names differ</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">teacher_high_precision</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+<td><p>Run the teacher in the high-precision class instead of bf16</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">teacher_targets</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">none</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">forces_stress</span></code>: supervise student forces/stress on live teacher outputs (single-student only; requires <code class="docutils literal notranslate"><span class="pre">teacher_prefetch=false</span></code>; toolkit trainer only, refused on Megatron-Core)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">students</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p>List of <code class="docutils literal notranslate"><span class="pre">{name,</span> <span class="pre">model}</span></code> dicts (<code class="docutils literal notranslate"><span class="pre">[]</span></code> uses the run’s top-level <code class="docutils literal notranslate"><span class="pre">model</span></code> block as a single student). <code class="docutils literal notranslate"><span class="pre">students[].model</span></code> may override only <code class="docutils literal notranslate"><span class="pre">hidden_size</span></code>, <code class="docutils literal notranslate"><span class="pre">intermediate_size</span></code>, <code class="docutils literal notranslate"><span class="pre">num_hidden_layers</span></code>, <code class="docutils literal notranslate"><span class="pre">num_attention_heads</span></code>, and <code class="docutils literal notranslate"><span class="pre">head_group_sizes</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wandb_student_runs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+<td><p>Open a separate W&amp;B run per student (Megatron-Core trainer only; see <a class="reference internal" href="logging.html"><span class="std std-doc">Logging</span></a>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="common-pitfalls">
+<h2>Common pitfalls<a class="headerlink" href="#common-pitfalls" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Error</p></th>
+<th class="head"><p>Cause and fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">multi-student</span> <span class="pre">distillation</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">toolkit</span> <span class="pre">trainer</span> <span class="pre">supports</span> <span class="pre">training.toolkit.sharding=ddp</span> <span class="pre">only</span></code></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">training.toolkit.sharding:</span> <span class="pre">ddp</span></code> (or leave the root’s value) whenever <code class="docutils literal notranslate"><span class="pre">distill.students</span></code> has more than one entry</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">knobs</span> <span class="pre">the</span> <span class="pre">mcore</span> <span class="pre">trainer</span> <span class="pre">would</span> <span class="pre">ignore</span> <span class="pre">are</span> <span class="pre">set:</span> <span class="pre">['training.hooks.distill.teacher_targets=forces_stress</span> <span class="pre">...']</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">teacher_targets</span></code> other than <code class="docutils literal notranslate"><span class="pre">none</span></code> on Megatron-Core; use the toolkit trainer or <code class="docutils literal notranslate"><span class="pre">teacher_targets:</span> <span class="pre">none</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">distill:</span> <span class="pre">the</span> <span class="pre">teacher</span> <span class="pre">does</span> <span class="pre">not</span> <span class="pre">know</span> <span class="pre">these</span> <span class="pre">student</span> <span class="pre">datasets</span> <span class="pre">...</span></code></p></td>
+<td><p>Map renamed student datasets in <code class="docutils literal notranslate"><span class="pre">training.hooks.distill.teacher_dataset_map</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">teacher_targets=forces_stress</span> <span class="pre">runs</span> <span class="pre">the</span> <span class="pre">teacher's</span> <span class="pre">force</span> <span class="pre">backward</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">step:</span> <span class="pre">set</span> <span class="pre">teacher_prefetch=false</span></code></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">training.hooks.distill.teacher_prefetch=false</span></code> (and use a single student)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">...</span> <span class="pre">records</span> <span class="pre">{...}</span> <span class="pre">but</span> <span class="pre">this</span> <span class="pre">run</span> <span class="pre">configures</span> <span class="pre">{...}:</span> <span class="pre">the</span> <span class="pre">checkpoints</span> <span class="pre">would</span> <span class="pre">not</span> <span class="pre">load</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">distill_meta.json</span></code> in the checkpoint directory records a different <code class="docutils literal notranslate"><span class="pre">proj</span></code> or <code class="docutils literal notranslate"><span class="pre">proj_init</span></code>; resume with matching values or save to a new directory</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">training.distill.teacher_preset</span> <span class="pre">is</span> <span class="pre">required:</span> <span class="pre">the</span> <span class="pre">teacher</span> <span class="pre">file</span> <span class="pre">...</span> <span class="pre">has</span> <span class="pre">several</span> <span class="pre">presets</span> <span class="pre">and</span> <span class="pre">no</span> <span class="pre">default</span> <span class="pre">one</span> <span class="pre">(...)</span></code></p></td>
+<td><p>Output-label distillation (<code class="docutils literal notranslate"><span class="pre">training.distill.teacher_export</span></code>) requires <code class="docutils literal notranslate"><span class="pre">training.distill.teacher_preset</span></code> when the teacher checkpoint has multiple presets</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PresetError:</span> <span class="pre">preset</span> <span class="pre">'...'</span> <span class="pre">takes</span> <span class="pre">no</span> <span class="pre">...</span></code> at the first step</p></td>
+<td><p>Samples in the training stream violate the selected <code class="docutils literal notranslate"><span class="pre">teacher_preset</span></code> (e.g. nonzero charge/spin on a singlet-only preset)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">training.finetune</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">combinable</span> <span class="pre">with</span> <span class="pre">distillation</span> <span class="pre">/</span> <span class="pre">multi-student</span> <span class="pre">training</span></code></p></td>
+<td><p>Run distillation and LoRA/<code class="docutils literal notranslate"><span class="pre">new_slot</span></code> fine-tuning as separate stages</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Note: output-label distillation (<code class="docutils literal notranslate"><span class="pre">training.distill.teacher_export</span></code>, used by <a class="reference internal" href="on-policy-distillation.html"><span class="std std-doc">on-policy distillation</span></a>) passes teacher total energies in <code class="docutils literal notranslate"><span class="pre">float32</span></code>, whose ULP spacing is <code class="docutils literal notranslate"><span class="pre">~0.03</span> <span class="pre">eV</span></code> around <code class="docutils literal notranslate"><span class="pre">5e5</span> <span class="pre">eV</span></code> (<code class="docutils literal notranslate"><span class="pre">~1e-4</span> <span class="pre">eV/atom</span></code> for a 300-atom OMol molecule) and <code class="docutils literal notranslate"><span class="pre">~6e-5</span> <span class="pre">eV</span></code> around <code class="docutils literal notranslate"><span class="pre">1e3</span> <span class="pre">eV</span></code> (<code class="docutils literal notranslate"><span class="pre">~4e-7</span> <span class="pre">eV/atom</span></code> for a 150-atom crystal).</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="gradient.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Gradient fine-tuning</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="on-policy-distillation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Specialize a student to your system</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#roots">Roots</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#commands">Commands</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-settings-training-hooks-distill">Key settings (<code class="docutils literal notranslate"><span class="pre">training.hooks.distill</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-pitfalls">Common pitfalls</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, χ₀ authors.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

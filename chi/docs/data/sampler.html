@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Sampler &#8212; χ₀</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans:400,600,700|Castoro" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=075eb9b0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'data/sampler';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://ask-berkeley.github.io/chi/docs/data/sampler.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Packing" href="packing.html" />
+    <link rel="prev" title="Mixture weights" href="mixture.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">χ₀</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ASK-Berkeley/chi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://arxiv.org/abs/2612.35451" title="Paper" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-file-lines fa-lg" aria-hidden="true"></i><span class="visually-hidden">Paper</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://ask-berkeley.github.io/chi" title="Project page" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-house fa-lg" aria-hidden="true"></i><span class="visually-hidden">Project page</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ASK-Berkeley/chi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://arxiv.org/abs/2612.35451" title="Paper" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-file-lines fa-lg" aria-hidden="true"></i><span class="visually-hidden">Paper</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://ask-berkeley.github.io/chi" title="Project page" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-house fa-lg" aria-hidden="true"></i><span class="visually-hidden">Project page</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><nav class="chi-nav" aria-label="Documentation">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../get-started/index.html">Get started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/install.html">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/quickstart.html">Quick start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/models-presets.html">Models and presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/precision.html">Precision classes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../simulations/index.html">Simulations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/single-points.html">Single points and batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/relaxation.html">Relaxation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/md.html">Molecular dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/molecules.html">Molecules and periodic structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/multi-gpu.html">Multi-GPU domain decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/errors.html">Inference errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples.html">Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../training/index.html">Training</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../training/data.html">Site paths and data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/pretraining.html">Pre-training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/gradient.html">Gradient fine-tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/distillation.html">Distillation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/on-policy-distillation.html">Specialize a student to your system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/lora.html">LoRA fine-tuning of a released model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/lora-r2scan.html">r2SCAN LoRA fine-tune</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/full-finetune.html">Full fine-tuning of a released model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/new-theory.html">Adding a new level of theory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/export-finetune.html">Exporting a fine-tune</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/resume.html">Resuming a training run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/model-routes.html">Model routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../training/logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mcore/index.html">Megatron-Core trainer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/install.html">Install</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/launch.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/config.html">Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/checkpoints.html">Checkpoints, resume, EMA, and export</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/routes.html">Training routes under Megatron</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/vs_toolkit.html">Megatron-Core vs. toolkit trainer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../checkpoints.html">Checkpoints and export</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../configuration/files.html">Config files and the command line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../configuration/run-to-model.html">How a run config becomes a model config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../configuration/refusals.html">Validation and refusals</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Data</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="format.html">Dataset format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configs.html">Data configs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mixture.html">Mixture weights</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Sampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="packing.html">Packing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="keys.html">Data keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="errors.html">Data errors</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../repository-layout.html">Repository layout</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation and license</a></li>
+</ul>
+
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Data</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Sampler</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="sampler">
+<h1>Sampler<a class="headerlink" href="#sampler" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">ToolkitBatchSampler</span></code> (<code class="docutils literal notranslate"><span class="pre">src/chi/data/batch_sampler.py</span></code>) groups shuffled virtual sample indices into contiguous atom-budget batches per rank. For training splits, epoch indices are persisted under <code class="docutils literal notranslate"><span class="pre">data.packing.index_cache_dir</span></code> and staged once per node in shared memory (<code class="docutils literal notranslate"><span class="pre">src/chi/data/shared_index_store.py</span></code>).</p>
+<section id="batching-rules">
+<h2>Batching rules<a class="headerlink" href="#batching-rules" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Shuffle &amp; filter:</strong> Epoch <code class="docutils literal notranslate"><span class="pre">e</span></code> uses seed <code class="docutils literal notranslate"><span class="pre">job.seed</span> <span class="pre">+</span> <span class="pre">e</span> <span class="pre">*</span> <span class="pre">1009</span></code>. Samples with <code class="docutils literal notranslate"><span class="pre">natoms</span> <span class="pre">&lt;=</span> <span class="pre">0</span></code> are skipped; samples with <code class="docutils literal notranslate"><span class="pre">natoms</span> <span class="pre">&gt;</span> <span class="pre">max_atoms_per_pack</span></code> are dropped and counted in <code class="docutils literal notranslate"><span class="pre">samples_filtered</span></code>.</p></li>
+<li><p><strong>Greedy atom-budget packing:</strong> Samples are appended in shuffled order until adding the next structure would exceed <code class="docutils literal notranslate"><span class="pre">max_num_samples_per_batch</span></code> (counted in <code class="docutils literal notranslate"><span class="pre">samples_capped</span></code>) or <code class="docutils literal notranslate"><span class="pre">max_atoms_per_rank</span></code>. Completed batches with at least <code class="docutils literal notranslate"><span class="pre">min_atoms</span></code> atoms are emitted.</p></li>
+<li><p><strong>Per-rank striding:</strong> With <code class="docutils literal notranslate"><span class="pre">G</span></code> global batches across <code class="docutils literal notranslate"><span class="pre">W</span></code> data-parallel ranks, rank <code class="docutils literal notranslate"><span class="pre">r</span></code> at step <code class="docutils literal notranslate"><span class="pre">k</span></code> reads global batch <code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">+</span> <span class="pre">k</span> <span class="pre">*</span> <span class="pre">W</span></code>. When <code class="docutils literal notranslate"><span class="pre">drop_last=False</span></code> (default), trailing slots past <code class="docutils literal notranslate"><span class="pre">G</span></code> wrap around; validation marks wrapped batches with <code class="docutils literal notranslate"><span class="pre">meta[&quot;is_padding_duplicate&quot;]</span> <span class="pre">=</span> <span class="pre">True</span></code> so each structure is counted once.</p></li>
+</ol>
+</section>
+<section id="persistent-cache-and-dev-shm-staging">
+<span id="persistent-cache-and-devshm-staging"></span><h2>Persistent cache and <code class="docutils literal notranslate"><span class="pre">/dev/shm</span></code> staging<a class="headerlink" href="#persistent-cache-and-dev-shm-staging" title="Link to this heading">#</a></h2>
+<p>Building an epoch index inline on every rank duplicates multi-million-sample arrays in host RAM. When <code class="docutils literal notranslate"><span class="pre">data.packing.index_cache_dir</span></code> is set (default <code class="docutils literal notranslate"><span class="pre">${cluster.run_dir}/sampler_index_cache</span></code>), the <code class="docutils literal notranslate"><span class="pre">train</span></code> split uses a two-level index store:</p>
+<ul class="simple">
+<li><p><strong>Persistent cache (<code class="docutils literal notranslate"><span class="pre">&lt;index_cache_dir&gt;/&lt;cache_key&gt;/</span></code>):</strong> stores <code class="docutils literal notranslate"><span class="pre">key.json</span></code> plus per-epoch <code class="docutils literal notranslate"><span class="pre">e&lt;epoch&gt;/{flat_index.npy,offsets.npy,meta.json}</span></code>. The 16-char SHA-1 <code class="docutils literal notranslate"><span class="pre">cache_key</span></code> (<code class="docutils literal notranslate"><span class="pre">src/chi/data/index_cache.py</span></code>) hashes <code class="docutils literal notranslate"><span class="pre">dataset_order</span></code>, <code class="docutils literal notranslate"><span class="pre">train.sampling</span></code>, <code class="docutils literal notranslate"><span class="pre">max_atoms_per_rank</span></code>, <code class="docutils literal notranslate"><span class="pre">max_atoms_per_pack</span></code>, <code class="docutils literal notranslate"><span class="pre">min_atoms</span></code>, <code class="docutils literal notranslate"><span class="pre">max_samples_per_batch</span></code>, <code class="docutils literal notranslate"><span class="pre">job.seed</span></code>, <code class="docutils literal notranslate"><span class="pre">split</span></code>, and <code class="docutils literal notranslate"><span class="pre">subsample</span></code> (independent of rank or node count). At load time, <code class="docutils literal notranslate"><span class="pre">meta.json</span></code> also checks <code class="docutils literal notranslate"><span class="pre">num_virtual</span></code>, <code class="docutils literal notranslate"><span class="pre">reader_real_sizes</span></code>, and <code class="docutils literal notranslate"><span class="pre">reader_total_atoms</span></code> against the live Zarr stores so modified stores invalidate stale entries automatically.</p></li>
+<li><p><strong>Node-local staging (<code class="docutils literal notranslate"><span class="pre">&lt;cluster.sampler_index_root&gt;/&lt;job_id&gt;/&lt;cache_key&gt;/e&lt;epoch&gt;/</span></code>):</strong> <code class="docutils literal notranslate"><span class="pre">LOCAL_RANK</span> <span class="pre">0</span></code> on each node copies (or builds via parallel Numba bucket-shuffle in <code class="docutils literal notranslate"><span class="pre">src/chi/data/index_kernels.py</span></code> and saves) <code class="docutils literal notranslate"><span class="pre">flat_index.npy</span></code> and <code class="docutils literal notranslate"><span class="pre">offsets.npy</span></code> into <code class="docutils literal notranslate"><span class="pre">/dev/shm/sampler_index</span></code> (or a configured NVMe path). All local ranks wait for <code class="docutils literal notranslate"><span class="pre">.ready</span></code> and <code class="docutils literal notranslate"><span class="pre">mmap</span></code> both arrays read-only, cleaning up <code class="docutils literal notranslate"><span class="pre">/dev/shm</span></code> at exit.</p></li>
+</ul>
+<p>Runs sharing <code class="docutils literal notranslate"><span class="pre">cluster.run_dir</span></code> reuse <code class="docutils literal notranslate"><span class="pre">&lt;run_dir&gt;/sampler_index_cache</span></code> automatically across fresh launches and resumes, and log the cache outcome at startup:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[chi startup] sampler index: loading from cache &lt;index_cache_dir&gt;/&lt;cache_key&gt;/e0
+[chi startup] sampler index: building (no cached index for key &lt;cache_key&gt; under &lt;index_cache_dir&gt;; the closest cached key &lt;other&gt; differs in max_atoms_per_rank 20000 -&gt; 700)
+</pre></div>
+</div>
+<p>If concurrent jobs miss the same key simultaneously, the first to finish publishes the entry atomically and the others produce identical bytes. Startup warns if <code class="docutils literal notranslate"><span class="pre">data.packing.index_cache_dir</span></code> is <code class="docutils literal notranslate"><span class="pre">null</span></code> or points at a node-local path (<code class="docutils literal notranslate"><span class="pre">/dev/shm</span></code>, <code class="docutils literal notranslate"><span class="pre">/tmp</span></code>, <code class="docutils literal notranslate"><span class="pre">/var/tmp</span></code>, <code class="docutils literal notranslate"><span class="pre">/run</span></code>, or <code class="docutils literal notranslate"><span class="pre">cluster.sampler_index_root</span></code>).</p>
+</section>
+<section id="pre-building-on-a-cpu-node-scripts-build-sampler-index-py">
+<span id="pre-building-on-a-cpu-node-scriptsbuild_sampler_indexpy"></span><h2>Pre-building on a CPU node (<code class="docutils literal notranslate"><span class="pre">scripts/build_sampler_index.py</span></code>)<a class="headerlink" href="#pre-building-on-a-cpu-node-scripts-build-sampler-index-py" title="Link to this heading">#</a></h2>
+<p>To avoid spending GPU wall time building epoch 0 on a cache miss, pre-build the index on an exclusive CPU node using the exact root config and data/packing/seed overrides of the training job:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>srun<span class="w"> </span>-p<span class="w"> </span>&lt;cpu_partition&gt;<span class="w"> </span>--exclusive<span class="w"> </span>python<span class="w"> </span>scripts/build_sampler_index.py<span class="w"> </span>-c<span class="w"> </span>configs/chi/commonchem.yaml<span class="w"> </span><span class="nv">cluster</span><span class="o">=</span>&lt;name&gt;
+python<span class="w"> </span>scripts/build_sampler_index.py<span class="w"> </span>-c<span class="w"> </span>configs/chi/commonchem.yaml<span class="w"> </span><span class="nv">cluster</span><span class="o">=</span>&lt;name&gt;<span class="w"> </span>--check<span class="w">   </span><span class="c1"># exits 0 when cached</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">build_sampler_index.py</span></code> resolves the config identically to the trainers, writes the cached epoch files under <code class="docutils literal notranslate"><span class="pre">data.packing.index_cache_dir</span></code>, and prints elapsed time and peak RSS. Useful flags: <code class="docutils literal notranslate"><span class="pre">--epochs</span> <span class="pre">0,1</span></code> (build multiple epochs), <code class="docutils literal notranslate"><span class="pre">--cache-dir</span></code> (override <code class="docutils literal notranslate"><span class="pre">index_cache_dir</span></code>), and <code class="docutils literal notranslate"><span class="pre">--threads</span></code> (cap Numba thread count).</p>
+</section>
+<section id="fallback-and-require-staged-index">
+<span id="fallback-and-require_staged_index"></span><h2>Fallback and <code class="docutils literal notranslate"><span class="pre">require_staged_index</span></code><a class="headerlink" href="#fallback-and-require-staged-index" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>During iteration:</strong> Ranks synchronize staging status via <code class="docutils literal notranslate"><span class="pre">all_reduce</span></code>. If staging failed on any rank and <code class="docutils literal notranslate"><span class="pre">data.packing.require_staged_index</span></code> is <code class="docutils literal notranslate"><span class="pre">false</span></code> (default), all ranks fall back together to an inline <code class="docutils literal notranslate"><span class="pre">torch.randperm</span></code> build. On large multi-GPU nodes where inline builds would exhaust host RAM, set <code class="docutils literal notranslate"><span class="pre">data.packing.require_staged_index:</span> <span class="pre">true</span></code> to fail fast with <code class="docutils literal notranslate"><span class="pre">SharedIndexUnavailable</span></code> instead.</p></li>
+<li><p><strong>During resume count probes:</strong> Because <code class="docutils literal notranslate"><span class="pre">index_kernels.build_index</span></code> (bucket-shuffle) and the inline <code class="docutils literal notranslate"><span class="pre">torch.randperm</span></code> path produce slightly different batch counts, non-collective epoch-length probes never fall back inline; instead, <code class="docutils literal notranslate"><span class="pre">MicrobatchStream</span></code> reads batch counts from <code class="docutils literal notranslate"><span class="pre">meta.json</span></code> and caches walked epoch counts in <code class="docutils literal notranslate"><span class="pre">&lt;save_dir&gt;/epoch_batch_counts.json</span></code>.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="mixture.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Mixture weights</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="packing.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Packing</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#batching-rules">Batching rules</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#persistent-cache-and-dev-shm-staging">Persistent cache and <code class="docutils literal notranslate"><span class="pre">/dev/shm</span></code> staging</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pre-building-on-a-cpu-node-scripts-build-sampler-index-py">Pre-building on a CPU node (<code class="docutils literal notranslate"><span class="pre">scripts/build_sampler_index.py</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fallback-and-require-staged-index">Fallback and <code class="docutils literal notranslate"><span class="pre">require_staged_index</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, χ₀ authors.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

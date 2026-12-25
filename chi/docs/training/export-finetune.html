@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Exporting a fine-tune &#8212; χ₀</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans:400,600,700|Castoro" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=075eb9b0" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'training/export-finetune';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://ask-berkeley.github.io/chi/docs/training/export-finetune.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Resuming a training run" href="resume.html" />
+    <link rel="prev" title="Adding a new level of theory" href="new-theory.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">χ₀</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ASK-Berkeley/chi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://arxiv.org/abs/2612.35451" title="Paper" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-file-lines fa-lg" aria-hidden="true"></i><span class="visually-hidden">Paper</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://ask-berkeley.github.io/chi" title="Project page" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-house fa-lg" aria-hidden="true"></i><span class="visually-hidden">Project page</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ASK-Berkeley/chi" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://arxiv.org/abs/2612.35451" title="Paper" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-file-lines fa-lg" aria-hidden="true"></i><span class="visually-hidden">Paper</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://ask-berkeley.github.io/chi" title="Project page" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-house fa-lg" aria-hidden="true"></i><span class="visually-hidden">Project page</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item"><nav class="chi-nav" aria-label="Documentation">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../get-started/index.html">Get started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/install.html">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/quickstart.html">Quick start</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/models-presets.html">Models and presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../get-started/precision.html">Precision classes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../simulations/index.html">Simulations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/single-points.html">Single points and batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/relaxation.html">Relaxation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/md.html">Molecular dynamics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/molecules.html">Molecules and periodic structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/multi-gpu.html">Multi-GPU domain decomposition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simulations/errors.html">Inference errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples.html">Examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Training</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="data.html">Site paths and data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pretraining.html">Pre-training</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gradient.html">Gradient fine-tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distillation.html">Distillation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="on-policy-distillation.html">Specialize a student to your system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lora.html">LoRA fine-tuning of a released model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lora-r2scan.html">r2SCAN LoRA fine-tune</a></li>
+<li class="toctree-l2"><a class="reference internal" href="full-finetune.html">Full fine-tuning of a released model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="new-theory.html">Adding a new level of theory</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Exporting a fine-tune</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resume.html">Resuming a training run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-routes.html">Model routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="logging.html">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mcore/index.html">Megatron-Core trainer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/install.html">Install</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/launch.html">Launch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/config.html">Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/checkpoints.html">Checkpoints, resume, EMA, and export</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/routes.html">Training routes under Megatron</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../mcore/vs_toolkit.html">Megatron-Core vs. toolkit trainer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../checkpoints.html">Checkpoints and export</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration/index.html">Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../configuration/files.html">Config files and the command line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../configuration/run-to-model.html">How a run config becomes a model config</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../configuration/refusals.html">Validation and refusals</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../data/index.html">Data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../data/format.html">Dataset format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/configs.html">Data configs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/mixture.html">Mixture weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/sampler.html">Sampler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/packing.html">Packing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/keys.html">Data keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../data/errors.html">Data errors</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../development.html">Development notes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../repository-layout.html">Repository layout</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../citation.html">Citation and license</a></li>
+</ul>
+
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Training</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Exporting a fine-tune</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="exporting-a-fine-tune">
+<h1>Exporting a fine-tune<a class="headerlink" href="#exporting-a-fine-tune" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">scripts/export_finetune_variant.py</span></code> (<code class="docutils literal notranslate"><span class="pre">src/chi/export/finetune_variant.py</span></code>) converts an adapter-only checkpoint (<code class="docutils literal notranslate"><span class="pre">iter_*/state.pt</span></code> from a <code class="docutils literal notranslate"><span class="pre">training.finetune</span></code> run) into an inference <code class="docutils literal notranslate"><span class="pre">.safetensors</span></code> checkpoint on CPU, then reloads and verifies every tensor.</p>
+<section id="export-modes">
+<h2>Export modes<a class="headerlink" href="#export-modes" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Variant checkpoint (default, neither <code class="docutils literal notranslate"><span class="pre">--merged</span></code> nor <code class="docutils literal notranslate"><span class="pre">--onto-release</span></code>):</strong> keeps base weights intact and stores the new head slot and/or LoRA tensors under <code class="docutils literal notranslate"><span class="pre">variants[&lt;variant&gt;]</span></code>, adding new preset entries. Works for LoRA, head-only <code class="docutils literal notranslate"><span class="pre">new_slot</span></code>, or both. <code class="docutils literal notranslate"><span class="pre">--replaces</span></code> names a preset of the base, so it needs a base file with presets; a run on a base cut by <code class="docutils literal notranslate"><span class="pre">cut_release_slot.py</span></code> exports with <code class="docutils literal notranslate"><span class="pre">--onto-release</span></code> or <code class="docutils literal notranslate"><span class="pre">--merged</span></code> instead.</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># New slot (with or without LoRA)</span>
+python<span class="w"> </span>scripts/export_finetune_variant.py<span class="w"> </span>--adapter<span class="w"> </span>&lt;run&gt;/iter_0002000<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--out<span class="w"> </span>r2scan.safetensors<span class="w"> </span>--name<span class="w"> </span>myr2scan<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--variant<span class="w"> </span>r2scan_lora<span class="w"> </span>--theory<span class="w"> </span>r2scan<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--preset<span class="w"> </span>r2scan-matpes:matpes_r2scan,mpaloe<span class="w"> </span>--preset<span class="w"> </span>r2scan-mad:mad_r2scan
+
+<span class="c1"># LoRA on datasets the base already serves (new_slot.into); the base must carry presets (a release file, not a cut)</span>
+python<span class="w"> </span>scripts/export_finetune_variant.py<span class="w"> </span>--adapter<span class="w"> </span>&lt;run&gt;/iter_0003000<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--out<span class="w"> </span>omol_lora.safetensors<span class="w"> </span>--name<span class="w"> </span>myomol<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--variant<span class="w"> </span>omol_lora<span class="w"> </span>--theory<span class="w"> </span>omega_b97m_v<span class="w"> </span>--replaces<span class="w"> </span>omol<span class="w"> </span>--preset<span class="w"> </span>omol-lora
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p><strong>Merged standalone (<code class="docutils literal notranslate"><span class="pre">--merged</span></code>, LoRA required):</strong> folds the LoRA delta directly into the base linear weights and writes a standalone single-preset file. A run with a new slot exports as that slot’s preset: pass <code class="docutils literal notranslate"><span class="pre">--preset</span> <span class="pre">&lt;name&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">--theory</span></code>.</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts/export_finetune_variant.py<span class="w"> </span>--adapter<span class="w"> </span>&lt;run&gt;/iter_0003000<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--out<span class="w"> </span>tuned.safetensors<span class="w"> </span>--merged<span class="w"> </span>--name<span class="w"> </span>mytuned<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--preset<span class="w"> </span>omol-ft<span class="w"> </span>--preset-like<span class="w"> </span>&lt;release&gt;/model.safetensors:omol
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p><strong>Appended onto a full release (<code class="docutils literal notranslate"><span class="pre">--onto-release</span></code>, LoRA from <code class="docutils literal notranslate"><span class="pre">cut_release_slot.py</span></code> required):</strong> copies the full multi-preset release checkpoint, verifies that the adapter’s base matches <code class="docutils literal notranslate"><span class="pre">--cut-preset</span></code> of that release, and registers the adapter as an additional variant preset while verifying that all existing tensors, presets, and variants remain bit-identical (if <code class="docutils literal notranslate"><span class="pre">--cut-preset</span></code> was itself a LoRA variant, the two adapters are composed):</p></li>
+</ol>
+<ul class="simple">
+<li><p>Adapting the cut preset’s own datasets (<code class="docutils literal notranslate"><span class="pre">new_slot.into</span></code>) clones the cut preset’s slot, datasets, embedding group, and domain (<code class="docutils literal notranslate"><span class="pre">--theory</span></code> defaults to the cut preset’s).</p></li>
+<li><p>Adding a new slot (<code class="docutils literal notranslate"><span class="pre">training.finetune.new_slot</span></code>, at most one per variant; see <a class="reference internal" href="new-theory.html"><span class="std std-doc">Adding a new level of theory</span></a>) appends its head rows, datasets, and embedding group to the release, copying domain and charge/spin settings from the cut preset (<code class="docutils literal notranslate"><span class="pre">--theory</span></code> required).</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts/export_finetune_variant.py<span class="w"> </span>--adapter<span class="w"> </span>&lt;run&gt;/iter_0003000<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--out<span class="w"> </span>release_plus.safetensors<span class="w"> </span>--name<span class="w"> </span>mychi<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--onto-release<span class="w"> </span>&lt;release&gt;/model.safetensors<span class="w"> </span>--cut-preset<span class="w"> </span>omol<span class="w"> </span>--variant<span class="w"> </span>omol_ft<span class="w"> </span>--preset<span class="w"> </span>omol-ft
+</pre></div>
+</div>
+<ol class="arabic simple" start="4">
+<li><p><strong>Full fine-tune (no mode flag):</strong> checkpoints from <code class="docutils literal notranslate"><span class="pre">cut_release_slot.py</span> <span class="pre">--full</span></code> (<code class="docutils literal notranslate"><span class="pre">freeze_backbone=false</span></code>) export as a standalone single-preset file of the updated network (<a class="reference internal" href="full-finetune.html"><span class="std std-doc">Full fine-tuning of a released model</span></a>). <code class="docutils literal notranslate"><span class="pre">--preset</span></code> and <code class="docutils literal notranslate"><span class="pre">--preset-like</span></code> default to the cut preset (or the new slot’s name, which requires <code class="docutils literal notranslate"><span class="pre">--theory</span></code>).</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts/export_finetune_variant.py<span class="w"> </span>--adapter<span class="w"> </span>&lt;run&gt;/iter_0003000<span class="w"> </span>--out<span class="w"> </span>tuned.safetensors<span class="w"> </span>--name<span class="w"> </span>mytuned
+</pre></div>
+</div>
+<p>Pass <code class="docutils literal notranslate"><span class="pre">--weights</span> <span class="pre">raw</span></code> to any mode if the training run disabled EMA (<code class="docutils literal notranslate"><span class="pre">--weights</span> <span class="pre">ema</span></code> is the default).</p>
+</section>
+<section id="main-cli-flags">
+<h2>Main CLI flags<a class="headerlink" href="#main-cli-flags" title="Link to this heading">#</a></h2>
+<p>Full flag list: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">scripts/export_finetune_variant.py</span> <span class="pre">--help</span></code>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Flag</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--adapter</span></code></p></td>
+<td><p>required</p></td>
+<td><p>Path to <code class="docutils literal notranslate"><span class="pre">iter_XXXXXXX</span></code> directory or <code class="docutils literal notranslate"><span class="pre">state.pt</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--out</span></code></p></td>
+<td><p>required</p></td>
+<td><p>Output <code class="docutils literal notranslate"><span class="pre">.safetensors</span></code> path</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--name</span></code>, <code class="docutils literal notranslate"><span class="pre">--version</span></code>, <code class="docutils literal notranslate"><span class="pre">--size</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--name</span></code> required</p></td>
+<td><p>Builds <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;-&lt;version&gt;-&lt;size&gt;-&lt;cons|direct&gt;</span></code> (must differ from the base release’s <code class="docutils literal notranslate"><span class="pre">model_id</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--base</span></code></p></td>
+<td><p>recorded base path</p></td>
+<td><p>Override path to the base <code class="docutils literal notranslate"><span class="pre">.safetensors</span></code> file (SHA-256 must still match the training record)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--variant</span></code></p></td>
+<td><p>none</p></td>
+<td><p>Variant key (required for default variant and <code class="docutils literal notranslate"><span class="pre">--onto-release</span></code> modes)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--theory</span></code></p></td>
+<td><p>none</p></td>
+<td><p>Level-of-theory label (required for default variant mode and for a full fine-tune of a new slot)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--preset</span></code></p></td>
+<td><p>none</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">name</span></code> or <code class="docutils literal notranslate"><span class="pre">name:ds1,ds2</span></code> (repeatable; one per embedding group when a new slot spans multiple groups)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--replaces</span></code></p></td>
+<td><p>none</p></td>
+<td><p>Base preset replaced by a <code class="docutils literal notranslate"><span class="pre">new_slot.into</span></code> LoRA variant</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--domain</span></code>, <code class="docutils literal notranslate"><span class="pre">--charge-spin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">periodic</span></code>, off</p></td>
+<td><p>Metadata for new-slot presets (<code class="docutils literal notranslate"><span class="pre">periodic</span></code> | <code class="docutils literal notranslate"><span class="pre">molecule</span></code>, and whether charge/spin inputs are accepted)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--merged</span></code>, <code class="docutils literal notranslate"><span class="pre">--preset-like</span></code></p></td>
+<td><p>off, none</p></td>
+<td><p>Fold LoRA into weights; <code class="docutils literal notranslate"><span class="pre">--preset-like</span> <span class="pre">&lt;release.safetensors&gt;:&lt;preset&gt;</span></code> copies preset metadata</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--onto-release</span></code>, <code class="docutils literal notranslate"><span class="pre">--cut-preset</span></code></p></td>
+<td><p>none, none</p></td>
+<td><p>Append a LoRA adapter trained on a <code class="docutils literal notranslate"><span class="pre">cut_release_slot.py</span></code> base back onto the full release file; both are required together with <code class="docutils literal notranslate"><span class="pre">--variant</span></code> and one <code class="docutils literal notranslate"><span class="pre">--preset</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--weights</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ema</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ema</span></code> or <code class="docutils literal notranslate"><span class="pre">raw</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="common-pitfalls">
+<h2>Common pitfalls<a class="headerlink" href="#common-pitfalls" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Error</p></th>
+<th class="head"><p>Cause and fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model_id</span> <span class="pre">'...'</span> <span class="pre">is</span> <span class="pre">the</span> <span class="pre">base</span> <span class="pre">release's</span></code></p></td>
+<td><p>Choose a distinct <code class="docutils literal notranslate"><span class="pre">--name</span></code> (matching <code class="docutils literal notranslate"><span class="pre">[a-z][a-z0-9]*</span></code>) or <code class="docutils literal notranslate"><span class="pre">--version</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">base</span> <span class="pre">checkpoint</span> <span class="pre">...</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">the</span> <span class="pre">file</span> <span class="pre">the</span> <span class="pre">adapter</span> <span class="pre">was</span> <span class="pre">trained</span> <span class="pre">on</span> <span class="pre">(sha256</span> <span class="pre">differs)</span></code></p></td>
+<td><p>Pass the exact base <code class="docutils literal notranslate"><span class="pre">.safetensors</span></code> file used during training</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">the</span> <span class="pre">run</span> <span class="pre">trained</span> <span class="pre">no</span> <span class="pre">LoRA</span> <span class="pre">adapter</span> <span class="pre">...</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--merged</span></code> and <code class="docutils literal notranslate"><span class="pre">--onto-release</span></code> fold LoRA adapters; export head-only <code class="docutils literal notranslate"><span class="pre">new_slot</span></code> runs in the default variant mode</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">the</span> <span class="pre">run</span> <span class="pre">adds</span> <span class="pre">datasets</span> <span class="pre">...</span> <span class="pre">to</span> <span class="pre">a</span> <span class="pre">base</span> <span class="pre">slot</span> <span class="pre">(a</span> <span class="pre">riding</span> <span class="pre">variant):</span> <span class="pre">not</span> <span class="pre">exported</span> <span class="pre">here</span></code></p></td>
+<td><p>Train new datasets in their own <code class="docutils literal notranslate"><span class="pre">new_slot</span></code> rather than via <code class="docutils literal notranslate"><span class="pre">new_slot.into</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">the</span> <span class="pre">new</span> <span class="pre">datasets</span> <span class="pre">...</span> <span class="pre">sit</span> <span class="pre">in</span> <span class="pre">N</span> <span class="pre">embedding</span> <span class="pre">groups</span> <span class="pre">...:</span> <span class="pre">name</span> <span class="pre">one</span> <span class="pre">preset</span> <span class="pre">per</span> <span class="pre">group</span></code></p></td>
+<td><p>Pass one <code class="docutils literal notranslate"><span class="pre">--preset</span> <span class="pre">&lt;name&gt;:&lt;ds1&gt;,&lt;ds2&gt;</span></code> flag per embedding group, covering each new dataset once</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">the</span> <span class="pre">run</span> <span class="pre">adds</span> <span class="pre">N</span> <span class="pre">head</span> <span class="pre">slots</span> <span class="pre">...:</span> <span class="pre">one</span> <span class="pre">variant</span> <span class="pre">owns</span> <span class="pre">at</span> <span class="pre">most</span> <span class="pre">one</span> <span class="pre">new</span> <span class="pre">slot</span></code></p></td>
+<td><p>Train and export one new slot per variant</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">the</span> <span class="pre">adapter's</span> <span class="pre">base</span> <span class="pre">...</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">the</span> <span class="pre">cut</span> <span class="pre">of</span> <span class="pre">preset</span> <span class="pre">...</span> <span class="pre">of</span> <span class="pre">...</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--cut-preset</span></code> or <code class="docutils literal notranslate"><span class="pre">--onto-release</span></code> does not match the file and preset the base was cut from</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">the</span> <span class="pre">run</span> <span class="pre">adds</span> <span class="pre">the</span> <span class="pre">head</span> <span class="pre">slot</span> <span class="pre">...:</span> <span class="pre">its</span> <span class="pre">preset</span> <span class="pre">needs</span> <span class="pre">theory=</span> <span class="pre">(--theory)</span></code></p></td>
+<td><p>Pass <code class="docutils literal notranslate"><span class="pre">--theory</span></code> for a new slot</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">the</span> <span class="pre">run</span> <span class="pre">is</span> <span class="pre">a</span> <span class="pre">full</span> <span class="pre">fine-tune</span> <span class="pre">...:</span> <span class="pre">--onto-release</span> <span class="pre">adds</span> <span class="pre">a</span> <span class="pre">variant</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">base's</span> <span class="pre">backbone</span> <span class="pre">...</span></code></p></td>
+<td><p>Export a full fine-tune without a mode flag (<a class="reference internal" href="full-finetune.html"><span class="std std-doc">Full fine-tuning of a released model</span></a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--onto-release</span> <span class="pre">needs</span> <span class="pre">--cut-preset,</span> <span class="pre">--variant</span> <span class="pre">and</span> <span class="pre">one</span> <span class="pre">--preset</span></code></p></td>
+<td><p>Pass all three</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="new-theory.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Adding a new level of theory</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="resume.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Resuming a training run</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#export-modes">Export modes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#main-cli-flags">Main CLI flags</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#common-pitfalls">Common pitfalls</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, χ₀ authors.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>
